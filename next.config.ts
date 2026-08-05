@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Static export for GitHub Pages
+  output: "export",
+  basePath: "/tg-convert",
+  trailingSlash: true,
+  images: { unoptimized: true },
   /* config options here */
   typescript: {
     ignoreBuildErrors: true,

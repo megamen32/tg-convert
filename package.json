@@ -6,8 +6,8 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
-    "start": "NODE_ENV=production bun .next/standalone/server.js",
+    "build": "next build",
+    "start": "npx serve out",
     "lint": "eslint .",
     "tg-convert": "bun run cli/tg-convert.ts",
     "tg-convert:interactive": "bun run cli/tg-convert.ts --interactive"

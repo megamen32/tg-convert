@@ -16,7 +16,12 @@ function getWasmLocator(): Partial<{
   // Browser
   if (typeof window !== "undefined" && typeof document !== "undefined") {
     return {
-      locateFile: (file: string) => `/${file}`,
+      // Static export: the wasm lives next to index.html. Use the current page's
+      // directory as the base so this works both with and without Next.js basePath.
+      locateFile: (file: string) => {
+        const dir = window.location.pathname.replace(/\/[^/]*$/, "/");
+        return `${dir}${file}`;
+      },
     };
   }
   // Node.js / Bun — let sql.js use its default (file:// URL to node_modules)
