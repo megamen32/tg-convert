@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "exportedAt": "2026-08-04T23:19:45.406Z",
+  "source": {
+    "url": "https://web.telegram.org/a/#8683568057",
+    "host": "web.telegram.org"
+  },
+  "selectedTypes": [
+    "localStorage"
+  ],
+  "cookies": [],
+  "localStorage": [
+    {
+      "key": "account1",
+      "value": "{\"dcId\":1,\"userId\":\"8683568057\",\"firstName\":\"\",\"lastName\":\"\",\"phone\":\"\",\"isPremium\":false,\"dc1_auth_key\":\"5bb3ff5f94bac7521f34c0d1d319db87d388a7bd687afd4adf77f10ef01fbe4c7ed7364451be84c4f1670260adac51c92409d5653fe19838e72844f2cc2e21401c56853de359aab3f0ca64b4bcbc330b55264051fd76b34c07fe1156bfa6e128cca8a2e8cc6892e5024f2f03fa7feda33963ad9db803d5845f7bd96cd5409115d1120c4b4d11fa8f036b6d44f0227850865145179c7d92f434123ea5f569da05ff5b21354d5e4004662cc597fe2c458f54a18850ffa1edccf5907ddf17c2aa7aa521bec7b6535385cbb68d54d02e6e2bd97c2a763ab220ac92c696d91f80df2d1d888700d3c2e81523ac9db78a29c213192bbd0a8c7fa887a845cc4966a10af2\"}"
+    },
+    {
+      "key": "dc",
+      "value": "1"
+    },
+    {
+      "key": "user_auth",
+      "value": "{\"date\":1785885585,\"id\":\"8683568057\",\"dcID\":1}"
+    },
+    {
+      "key": "dc1_auth_key",
+      "value": "\"5bb3ff5f94bac7521f34c0d1d319db87d388a7bd687afd4adf77f10ef01fbe4c7ed7364451be84c4f1670260adac51c92409d5653fe19838e72844f2cc2e21401c56853de359aab3f0ca64b4bcbc330b55264051fd76b34c07fe1156bfa6e128cca8a2e8cc6892e5024f2f03fa7feda33963ad9db803d5845f7bd96cd5409115d1120c4b4d11fa8f036b6d44f0227850865145179c7d92f434123ea5f569da05ff5b21354d5e4004662cc597fe2c458f54a18850ffa1edccf5907ddf17c2aa7aa521bec7b6535385cbb68d54d02e6e2bd97c2a763ab220ac92c696d91f80df2d1d888700d3c2e81523ac9db78a29c213192bbd0a8c7fa887a845cc4966a10af2\""
+    },
+    {
+      "key": "auth_key_fingerprint",
+      "value": "\"5bb3ff5f\""
+    },
+    {
+      "key": "number_of_accounts",
+      "value": "0"
+    },
+    {
+      "key": "k_build",
+      "value": "664"
+    },
+    {
+      "key": "kz_version",
+      "value": "\"Z\""
+    },
+    {
+      "key": "tt-multitab_1",
+      "value": "1"
+    }
+  ],
+  "sessionStorage": []
+}
