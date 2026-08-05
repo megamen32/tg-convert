@@ -40,11 +40,11 @@ const program = new Command();
 
 program
   .name("tg-convert")
-  .description("Convert between Telegram session formats (Telethon, Pyrogram, web.telegram.org)")
+  .description("Convert between Telegram session formats (Telethon, Pyrogram, GramJS, web.telegram.org, tdata)")
   .version("1.0.0")
   .argument("[input]", "Path to the input session file")
   .option("-s, --string <string>", "Read session from a string argument instead of a file")
-  .option("-t, --to <format>", "Target format (telethon-string, pyrogram-string, telethon-session, pyrogram-session, web-telegram-org)")
+  .option("-t, --to <format>", "Target format (telethon-string, pyrogram-string, gramjs-string, telethon-session, pyrogram-session, web-telegram-org, tdata)")
   .option("-f, --from <format>", "Source format (auto-detected if omitted)")
   .option("-o, --out <path>", "Output file path (defaults to ./<basename>.<ext>)")
   .option("-d, --detect", "Only detect the input format, do not convert")

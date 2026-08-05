@@ -69,6 +69,7 @@ export interface SessionData {
 export type SessionFormat =
   | "telethon-string"
   | "pyrogram-string"
+  | "gramjs-string"
   | "telethon-session"
   | "pyrogram-session"
   | "web-telegram-org"
@@ -94,6 +95,13 @@ export const FORMATS: Array<{
     id: "pyrogram-string",
     label: "Pyrogram StringSession",
     description: "Base64 string from Pyrogram's export_session_string()",
+    extensions: [".txt", ".str"],
+    isText: true,
+  },
+  {
+    id: "gramjs-string",
+    label: "GramJS StringSession",
+    description: "Base64 string for GramJS (mcp-telegram, @overpod/mcp-telegram). Non-web uses packed IP; web variant uses hostnames.",
     extensions: [".txt", ".str"],
     isText: true,
   },

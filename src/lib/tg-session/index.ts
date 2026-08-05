@@ -1,9 +1,10 @@
 /**
  * Main entry: detect format, parse, serialize, convert.
  *
- * Supports 6 formats:
+ * Supports 7 formats:
  *   - Telethon StringSession (string)
  *   - Pyrogram StringSession (string, v1+v2)
+ *   - GramJS StringSession (string, non-web + web variants)
  *   - Telethon .session (SQLite)
  *   - Pyrogram .session (SQLite)
  *   - web.telegram.org localStorage JSON
@@ -24,6 +25,11 @@ import {
   parsePyrogramString,
   serializePyrogramString,
 } from "./pyrogram-string";
+import {
+  isGramjsString,
+  parseGramjsString,
+  serializeGramjsString,
+} from "./gramjs-string";
 import {
   isTelethonSession,
   parseTelethonSession,
@@ -61,9 +67,14 @@ export interface ParsedInput {
 
 /** Detect the format of a string input. Returns the format id or null. */
 export function detectStringFormat(s: string): SessionFormat | null {
+  // Telethon first — non-web GramJS is byte-identical, so a Telethon session
+  // also matches isGramjsString. We pick Telethon as the more common producer.
   if (isTelethonString(s)) return "telethon-string";
   if (isPyrogramString(s)) return "pyrogram-string";
   if (isWebTelegramOrgJson(s)) return "web-telegram-org";
+  // GramJS last — catches the web variant (with hostname length prefix) that
+  // Telethon rejects because the payload size doesn't match its fixed sizes.
+  if (isGramjsString(s)) return "gramjs-string";
   return null;
 }
 
@@ -160,7 +171,7 @@ export function parseStringInput(s: string): ParsedInput {
   const format = detectStringFormat(s);
   if (!format) {
     throw new Error(
-      "Could not detect format. Supported: Telethon StringSession, Pyrogram StringSession, web.telegram.org JSON."
+      "Could not detect format. Supported: Telethon StringSession, Pyrogram StringSession, GramJS StringSession, web.telegram.org JSON."
     );
   }
   let data: SessionData;
@@ -170,6 +181,9 @@ export function parseStringInput(s: string): ParsedInput {
       break;
     case "pyrogram-string":
       data = parsePyrogramString(s);
+      break;
+    case "gramjs-string":
+      data = parseGramjsString(s);
       break;
     case "web-telegram-org":
       data = parseWebTelegramOrg(s);
@@ -250,6 +264,12 @@ export async function serializeToFormat(
     case "pyrogram-string":
       return {
         content: serializePyrogramString(data),
+        extension: ".txt",
+        mimeType: "text/plain",
+      };
+    case "gramjs-string":
+      return {
+        content: serializeGramjsString(data),
         extension: ".txt",
         mimeType: "text/plain",
       };

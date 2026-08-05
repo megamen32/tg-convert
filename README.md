@@ -1,6 +1,6 @@
 # tg-convert
 
-> Convert Telegram session files between **Telethon**, **Pyrogram**, **web.telegram.org**, and **TDesktop tdata** — CLI and web UI, 100% client-side.
+> Convert Telegram session files between **Telethon**, **Pyrogram**, **GramJS**, **web.telegram.org**, and **TDesktop tdata** — CLI and web UI, 100% client-side.
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Bun](https://img.shields.io/badge/runtime-Bun-f9f1e1.svg)](https://bun.sh)
@@ -39,12 +39,15 @@ Open <http://localhost:3000> — drag a session file, pick the target format, do
 | --------------------- | -------------------- | :--: | :---: |
 | Telethon StringSession| `.txt`, `.str`       |  ✅  |  ✅   |
 | Pyrogram StringSession| `.txt`, `.str`       |  ✅  |  ✅   |
+| GramJS StringSession  | `.txt`, `.str`       |  ✅  |  ✅   |
 | Telethon `.session`   | `.session` (SQLite)  |  ✅  |  ✅   |
 | Pyrogram `.session`   | `.session` (SQLite)  |  ✅  |  ✅   |
 | web.telegram.org JSON | `.json`              |  ✅  |  ✅   |
 | TDesktop tdata        | `.zip` (key_datas)   |  ✅  |  ✅   |
 
 Format is auto-detected from the file contents. Use `--detect` to inspect without converting.
+
+**Note on GramJS:** non-web variant (default, with packed IPv4/IPv6) is byte-identical to the Telethon struct and accepted by GramJS-based clients like [`@overpod/mcp-telegram`](https://github.com/mcp-telegram/mcp-telegram) and the original [GramJS](https://github.com/gram-js/gramjs). The web variant (with explicit-length hostname) is used when the source carries a hostname.
 
 ## 🔐 Privacy
 
