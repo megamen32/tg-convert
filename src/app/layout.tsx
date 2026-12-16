@@ -47,7 +47,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Aggregate-only analytics: no session replay, no IP, no forms, no URL strings. */}
-        <script defer src="https://rybbit.bezrabotnyi.com/api/script.js?siteId={siteId}" />
+        <script defer src="https://rybbit.bezrabotnyi.com/api/script.js?siteId=27" />
         <script dangerouslySetInnerHTML={{ __html: CAMPAIGN_SNIPPET }} />
       </head>
       <body
